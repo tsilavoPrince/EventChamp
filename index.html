@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Eventchamp – Blog Scrollable</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Bootstrap CSS + Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: rgba(0, 0, 0, 0.6)">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-white" href="#" data-i18n="navbar.brand">EVENTCHAMP</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+        <!-- Menu gauche -->
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-white" href="#" data-bs-toggle="dropdown"
+              data-i18n="navbar.home">Home</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item" href="#" data-i18n="navbar.homeMain">Main Home</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="#" data-i18n="navbar.homeCreative">Creative Home</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-white" href="#" data-bs-toggle="dropdown"
+              data-i18n="navbar.events">Events</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item" href="#" data-i18n="navbar.allEvents">All Events</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-white" href="#" data-bs-toggle="dropdown"
+              data-i18n="navbar.calendar">Calendar</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item" href="#" data-i18n="navbar.monthly">Monthly</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-white" href="#" data-bs-toggle="dropdown"
+              data-i18n="navbar.speakers">Speakers</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item" href="#" data-i18n="navbar.keynotes">Keynotes</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-white" href="#" data-bs-toggle="dropdown"
+              data-i18n="navbar.venues">Venues</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item" href="#" data-i18n="navbar.locations">Locations</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-white" href="#" data-bs-toggle="dropdown"
+              data-i18n="navbar.schedules">Schedules</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item" href="#" data-i18n="navbar.daily">Daily</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <!-- Menu droit -->
+        <div class="d-flex align-items-center gap-3">
+          <!-- Panier -->
+          <a href="#" class="text-white position-relative" aria-label="Cart">
+            <i class="bi bi-cart3 fs-4"></i>
+            <span
+              class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary text-white">0</span>
+          </a>
+
+          <!-- Sélecteur de langue compatible script -->
+          <div style="position: relative; display: inline-block">
+            <button id="langBtn" class="btn btn-sm btn-outline-light" data-i18n="navbar.language">
+              Langue ▼
+            </button>
+            <ul id="langMenu" style="
+                  display: none;
+                  position: absolute;
+                  right: 0;
+                  background: #1a1919;
+                  border: 1px solid #ccc;
+                  border-radius: 4px;
+                  list-style: none;
+                  margin: 0;
+                  padding: 0;
+                  min-width: 100px;
+                  z-index: 1000;
+                ">
+              <li>
+                <a href="#" class="dropdown-item" data-lang="fr" style="
+                      display: block;
+                      padding: 5px 10px;
+                      color: white;
+                      text-decoration: none;
+                    ">Français</a>
+              </li>
+              <li>
+                <a href="#" class="dropdown-item" data-lang="en" style="
+                      display: block;
+                      padding: 5px 10px;
+                      color: white;
+                      text-decoration: none;
+                    ">English</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Authentification -->
+          <button class="btn btn-warning" data-i18n="navbar.signIn">
+            Sign In
+          </button>
+          <button class="btn btn-warning" data-i18n="navbar.signUp">
+            Sign Up
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section-tena" id="hero">
+    <div class="hero-overlay">
+      <div class="tag" data-i18n="hero.tag">TRAVEL</div>
+      <h1 class="display-4 fw-bold" data-i18n="hero.title">
+        Table Mountain Cableway
+      </h1>
+      <div class="event-info my-3">
+        <span class="me-3"><i class="bi bi-calendar-event"></i>
+          <span data-i18n="hero.date">April 14, 2024</span></span>
+        <span class="me-3"><i class="bi bi-geo-alt"></i>
+          <span data-i18n="hero.location">Cape Town</span></span>
+        <span><i class="bi bi-map"></i>
+          <span data-i18n="hero.venue">Table Mountain</span></span>
+      </div>
+      <div>
+        <a href="#about" class="btn btn-outline-light me-3" data-i18n="hero.details">Détails</a>
+        <a href="#tickets" class="btn btn-outline-light" data-i18n="hero.buyTicket">Acheter un billet</a>
+      </div>
+      <!-- Boutons de changement de fond -->
+      <div class="bg-switcher">
+        <div class="bg-btn active" onclick="changeBg(0)"></div>
+        <div class="bg-btn" onclick="changeBg(1)"></div>
+        <div class="bg-btn" onclick="changeBg(2)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Recherche + Upcoming Events -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <!-- Barre de recherche -->
+      <form class="row g-3 justify-content-center mb-5 align-items-center">
+        <div class="col-md-2">
+          <input type="text" class="form-control" placeholder="" data-i18n-placeholder="search.placeholder" />
+        </div>
+        <div class="col-md-2">
+          <select class="form-select">
+            <option selected data-i18n="search.category">Category</option>
+            <option data-i18n="search.music">Music</option>
+            <option data-i18n="search.workshop">Workshop</option>
+            <option data-i18n="search.art">Art</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <select class="form-select">
+            <option selected data-i18n="search.location">Location</option>
+            <option data-i18n="search.capeTown">Cape Town</option>
+            <option data-i18n="search.paris">Paris</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <select class="form-select">
+            <option selected data-i18n="search.organizer">Organizer</option>
+            <option data-i18n="search.johnDoe">John Doe</option>
+            <option data-i18n="search.eventChamp">EventChamp</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <select class="form-select">
+            <option selected data-i18n="search.status">Status</option>
+            <option data-i18n="search.upcoming">Upcoming</option>
+            <option data-i18n="search.past">Past</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <input type="date" class="form-control" placeholder="" data-i18n-placeholder="search.startDate" />
+        </div>
+        <div class="col-md-auto">
+          <button type="submit" class="btn btn-primary px-5 py-2 fw-bold" data-i18n="search.searchButton">
+            SEARCH
+          </button>
+        </div>
+      </form>
+
+      <!-- Titre et texte -->
+      <div class="text-center">
+        <h2 class="fw-normal fs-1 mb-3">
+          <span data-i18n="upcoming.title1">Upcoming</span>
+          <span class="text-primary fw-bold" data-i18n="upcoming.title2">Events</span>
+        </h2>
+        <div class="d-flex justify-content-center align-items-center mb-4">
+          <hr class="w-25 border-primary me-3" style="border-top-width: 2px" />
+          <i class="bi bi-calendar3 fs-3 text-primary"></i>
+          <hr class="w-25 border-primary ms-3" style="border-top-width: 2px" />
+        </div>
+        <p class="text-secondary fs-6 px-md-5 px-lg-4" data-i18n="upcoming.description">
+          Join us for thrilling events! Live music, workshops, art exhibits,
+          and more! Mark your calendars and don't miss out!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section des événements -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <!-- Filtres catégories -->
+      <div class="mb-5 text-center">
+        <button class="btn btn-primary text-white fw-semibold mx-1 px-4 rounded-pill" data-i18n="filters.all">
+          All
+        </button>
+        <button class="btn btn-outline-primary fw-semibold mx-1 px-4 rounded-pill" data-i18n="filters.art">
+          Art
+        </button>
+        <button class="btn btn-outline-primary fw-semibold mx-1 px-4 rounded-pill" data-i18n="filters.business">
+          Business
+        </button>
+        <button class="btn btn-outline-primary fw-semibold mx-1 px-4 rounded-pill" data-i18n="filters.education">
+          Education
+        </button>
+        <button class="btn btn-outline-primary fw-semibold mx-1 px-4 rounded-pill" data-i18n="filters.festival">
+          Festival
+        </button>
+        <button class="btn btn-outline-primary fw-semibold mx-1 px-4 rounded-pill" data-i18n="filters.food">
+          Food
+        </button>
+        <button class="btn btn-outline-primary fw-semibold mx-1 px-4 rounded-pill" data-i18n="filters.nightlife">
+          Nightlife
+        </button>
+        <button class="btn btn-outline-primary fw-semibold mx-1 px-4 rounded-pill" data-i18n="filters.sports">
+          Sports
+        </button>
+        <button class="btn btn-outline-primary fw-semibold mx-1 px-4 rounded-pill" data-i18n="filters.more">
+          More
+        </button>
+      </div>
+
+      <!-- Cartes d'événements -->
+      <div class="row g-4">
+        <!-- Événement 1 -->
+        <div class="col-md-4">
+          <div class="card border-0 h-100">
+            <div class="position-relative overflow-hidden">
+              <a href="event-detail.html">
+                <img src="image/ev1.jpg" class="card-img-top rounded" alt="Friendship Dinner"
+                  style="height: 250px; object-fit: cover" />
+              </a>
+              <span class="badge bg-white text-primary position-absolute bottom-0 start-0 m-3 px-3 py-2 rounded-pill"
+                data-i18n="eventsShowing">Showing</span>
+              <span
+                class="badge bg-primary text-white position-absolute bottom-0 end-0 m-3 px-3 py-2 rounded-pill">$30</span>
+            </div>
+            <div class="card-body px-0">
+              <a href="event-detail.html" class="text-decoration-none">
+                <h5 class="fw-bold mt-3 event-title" data-i18n="events.friendshipDinner.title">
+                  Friendship Dinner
+                </h5>
+              </a>
+              <div class="mb-2 text-muted small d-flex align-items-center gap-3">
+                <a href="#" class="badge bg-primary text-white event-category" data-i18n="filters.food">FOOD</a>
+                <span><i class="bi bi-calendar-event me-1"></i>
+                  <span data-i18n="events.friendshipDinner.date">March 17, 2024</span></span>
+                <span><i class="bi bi-geo-alt me-1"></i>
+                  <span data-i18n="events.friendshipDinner.location">Istanbul</span></span>
+              </div>
+              <p class="text-muted small" data-i18n="events.friendshipDinner.description">
+                The Friendship Dinner is a heartwarming event hosted by
+                Eventchamp, designed to bring people together for an
+                unforgettable evening of food, fun, and laughter.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Événement 2 -->
+        <div class="col-md-4">
+          <div class="card border-0 h-100">
+            <div class="position-relative overflow-hidden">
+              <a href="event-detail.html">
+                <img src="image/ev2.jpg" class="card-img-top rounded" alt="Table Mountain Cableway"
+                  style="height: 250px; object-fit: cover" />
+              </a>
+              <span class="badge bg-white text-primary position-absolute bottom-0 start-0 m-3 px-3 py-2 rounded-pill"
+                data-i18n="eventsShowing">Showing</span>
+              <span
+                class="badge bg-primary text-white position-absolute bottom-0 end-0 m-3 px-3 py-2 rounded-pill">$99</span>
+            </div>
+            <div class="card-body px-0">
+              <a href="event-detail.html" class="text-decoration-none">
+                <h5 class="fw-bold mt-3 event-title" data-i18n="events.tableMountain.title">
+                  Table Mountain Cableway
+                </h5>
+              </a>
+              <div class="mb-2 text-muted small d-flex align-items-center gap-3">
+                <a href="#" class="badge bg-primary text-white event-category" data-i18n="filters.travel">TRAVEL</a>
+                <span><i class="bi bi-calendar-event me-1"></i>
+                  <span data-i18n="events.tableMountain.date">April 14, 2024</span></span>
+                <span><i class="bi bi-geo-alt me-1"></i>
+                  <span data-i18n="events.tableMountain.location">Cape Town</span></span>
+              </div>
+              <p class="text-muted small" data-i18n="events.tableMountain.description">
+                Experience breathtaking views and unforgettable moments at the
+                Table Mountain Cableway. Join us at Eventchamp for a
+                one-of-a-kind adventure above the clouds.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Événement 3 -->
+        <div class="col-md-4">
+          <div class="card border-0 h-100">
+            <div class="position-relative overflow-hidden">
+              <a href="event-detail.html">
+                <img src="image/ev3.jpg" class="card-img-top rounded" alt="Spain Education Seminar"
+                  style="height: 250px; object-fit: cover" />
+              </a>
+              <span class="badge bg-white text-primary position-absolute bottom-0 start-0 m-3 px-3 py-2 rounded-pill"
+                data-i18n="eventsShowing">Showing</span>
+              <span
+                class="badge bg-primary text-white position-absolute bottom-0 end-0 m-3 px-3 py-2 rounded-pill">$35</span>
+            </div>
+            <div class="card-body px-0">
+              <a href="event-detail.html" class="text-decoration-none">
+                <h5 class="fw-bold mt-3 event-title" data-i18n="events.spainSeminar.title">
+                  Spain Education Seminar
+                </h5>
+              </a>
+              <div class="mb-2 text-muted small d-flex align-items-center gap-3">
+                <a href="#" class="badge bg-primary text-white event-category"
+                  data-i18n="filters.education">EDUCATION</a>
+                <span><i class="bi bi-calendar-event me-1"></i>
+                  <span data-i18n="events.spainSeminar.date">June 1, 2024</span></span>
+                <span><i class="bi bi-geo-alt me-1"></i>
+                  <span data-i18n="events.spainSeminar.location">Barcelona</span></span>
+              </div>
+              <p class="text-muted small" data-i18n="events.spainSeminar.description">
+                Discover Spain's top universities, courses and scholarships at
+                our Education Seminar. Meet experts, network and plan your
+                academic journey. Register now!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section des types d'événements -->
+  <section class="py-5 text-center">
+    <div class="container">
+      <!-- Bouton ALL EVENTS -->
+      <div class="mb-4">
+        <button class="btn btn-outline-secondary px-4 py-2 rounded-pill" data-i18n="eventsTypes.allEvents">
+          ALL EVENTS
+        </button>
+      </div>
+
+      <!-- Grille des cartes -->
+      <div class="row justify-content-center g-4">
+        <!-- Carte 1 : Upcoming Events -->
+        <div class="col-md-4">
+          <div class="event-card position-relative text-white text-center rounded overflow-hidden"
+            style="background-image: url('image/tev.jpg')">
+            <div class="overlay p-5 d-flex flex-column justify-content-center h-100">
+              <h5 class="text-uppercase" data-i18n="eventsTypes.upcoming">
+                Upcoming
+              </h5>
+              <h3 class="fw-bold text-uppercase" data-i18n="eventsTypes.upcomingEvents">
+                Events
+              </h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carte 2 : Showing Events -->
+        <div class="col-md-4">
+          <div class="event-card position-relative text-white text-center rounded overflow-hidden"
+            style="background-image: url('image/tev.jpg')">
+            <div class="overlay p-5 d-flex flex-column justify-content-center h-100">
+              <h5 class="text-uppercase" data-i18n="eventsTypes.showing">
+                Showing
+              </h5>
+              <h3 class="fw-bold text-uppercase" data-i18n="eventsTypes.showingEvents">
+                Events
+              </h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carte 3 : Expired Events -->
+        <div class="col-md-4">
+          <div class="event-card position-relative text-white text-center rounded overflow-hidden"
+            style="background-image: url('image/tev.jpg')">
+            <div class="overlay p-5 d-flex flex-column justify-content-center h-100">
+              <h5 class="text-uppercase" data-i18n="eventsTypes.expired">
+                Expired
+              </h5>
+              <h3 class="fw-bold text-uppercase" data-i18n="eventsTypes.expiredEvents">
+                Events
+              </h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--section evenement-->
+  <section>
+    <div class="container py-5 text-center">
+      <h2>
+        <span class="highlight" data-i18n="featured.titleHighlight">Événements</span>
+        <span data-i18n="featured.titleSuffix">en vedette</span>
+      </h2>
+      <p class="text-muted" data-i18n="featured.description">
+        Concerts passionnants, ateliers, festivals et plus encore - plongez
+        dans un monde d'expériences inoubliables !
+      </p>
+
+      <div class="scroll-wrapper mt-5" id="scrollWrapper">
+        <div id="eventScroll" class="scroll-container px-2">
+          <!-- CARD 1 -->
+          <div class="card event-card-down">
+            <img src="image/ny.jpg" class="card-img-top" alt="fête en Californie" />
+            <div class="card-body text-start">
+              <span class="badge bg-primary text-dark mb-2" data-i18n="filters.nightlife">Vie Nocturne</span>
+              <h5 class="card-title" data-i18n="featured.cards.partyCalifornia.title">
+                Après la fête en Californie
+              </h5>
+              <p class="text-muted">
+                <small data-i18n="featured.cards.partyCalifornia.date">14 février 2026</small>
+              </p>
+              <p class="card-text" data-i18n="featured.cards.partyCalifornia.description">
+                Rejoignez-nous pour une after party ultime en Californie !
+                Dansez toute la nuit au son de bonne musique, des boissons à
+                flots.
+              </p>
+              <div class="d-flex justify-content-between">
+                <span data-i18n="featured.cards.partyCalifornia.upcoming">📅 Prochain</span>
+                <span data-i18n="featured.cards.partyCalifornia.location">📍 New York</span>
+                <span>💰 70 $</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 2 -->
+          <div class="card event-card-down">
+            <img src="image/londres.jpg" class="card-img-top" alt="Conférence Eventchamp" />
+            <div class="card-body text-start">
+              <span class="badge bg-primary text-dark mb-2" data-i18n="filters.business">Entreprise</span>
+              <h5 class="card-title" data-i18n="featured.cards.eventchampConf.title">
+                Conférence Eventchamp
+              </h5>
+              <p class="text-muted">
+                <small data-i18n="featured.cards.eventchampConf.date">12 mars 2026</small>
+              </p>
+              <p class="card-text" data-i18n="featured.cards.eventchampConf.description">
+                Un rassemblement exceptionnel de professionnels de
+                l'événementiel. Discussions enrichissantes, ateliers, etc.
+              </p>
+              <div class="d-flex justify-content-between">
+                <span data-i18n="featured.cards.eventchampConf.upcoming">📅 Prochain</span>
+                <span data-i18n="featured.cards.eventchampConf.location">📍 Londres</span>
+                <span>💰 145 $</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 3 -->
+          <div class="card event-card-down">
+            <img src="image/megeve.jpg" class="card-img-top" alt="Fête d'hiver" />
+            <div class="card-body text-start">
+              <span class="badge bg-primary text-dark mb-2" data-i18n="filters.travel">Voyage</span>
+              <h5 class="card-title" data-i18n="featured.cards.winterParty.title">
+                Fête d'hiver à Megève
+              </h5>
+              <p class="text-muted">
+                <small data-i18n="featured.cards.winterParty.date">17 janvier 2026</small>
+              </p>
+              <p class="card-text" data-i18n="featured.cards.winterParty.description">
+                Rejoignez-nous pour la fête hivernale ultime à Megève. Musique
+                live, plats délicats et ambiance montagne.
+              </p>
+              <div class="d-flex justify-content-between">
+                <span data-i18n="featured.cards.winterParty.upcoming">📅 Prochain</span>
+                <span data-i18n="featured.cards.winterParty.location">📍 Megève</span>
+                <span>💰 150 $</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-controls">
+        <button class="scroll-btn" id="leftBtn" onclick="scrollLeft()">
+          <i class="bi bi-arrow-left-circle"></i>
+        </button>
+        <button class="btn btn-outline-secondary" data-i18n="featured.allEventsButton">
+          TOUS LES ÉVÉNEMENTS
+        </button>
+        <button class="scroll-btn" id="rightBtn" onclick="scrollRight()">
+          <i class="bi bi-arrow-right-circle"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Newsletter -->
+  <section class="newsletter-section d-flex align-items-center text-white">
+    <div class="overlay"></div>
+
+    <div class="container-fluid position-relative z-1">
+      <div class="row justify-content-center text-center">
+        <div class="col-lg-8">
+          <h2 class="mb-3 fw-bold" data-i18n="newsletter.title">Bulletin</h2>
+          <p class="mb-4" data-i18n="newsletter.description">
+            Restez informé des principaux événements, des promotions
+            exclusives et des conseils d'experts pour des expériences
+            inoubliables.
+          </p>
+        </div>
+      </div>
+
+      <form class="row gx-3 gy-2 align-items-end justify-content-center">
+        <!-- Email -->
+        <div class="col-12 col-md-4">
+          <input type="email" class="form-control" id="newsletter-email" placeholder="Email" required
+            data-i18n-placeholder="newsletter.emailPlaceholder" />
+        </div>
+
+        <!-- Nom -->
+        <div class="col-12 col-md-3">
+          <input type="text" class="form-control" id="newsletter-name" placeholder="Nom" required
+            data-i18n-placeholder="newsletter.namePlaceholder" />
+        </div>
+
+        <!-- Bouton -->
+        <div class="col-12 col-md-auto">
+          <button type="submit" class="btn btn-outline-light w-100 fw-semibold" data-i18n="newsletter.submit">
+            Soumettre
+          </button>
+        </div>
+
+        <!-- Checkbox -->
+        <div class="col-12 mt-3 text-center">
+          <div class="form-check d-inline-block">
+            <input class="form-check-input" type="checkbox" id="newsletter-terms" required />
+            <label class="form-check-label text-white" for="newsletter-terms" data-i18n="newsletter.acceptTerms">
+              J'accepte les termes et conditions
+            </label>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <h2>
+        <span data-i18n="features.why">Pourquoi choisir</span>
+        <span data-i18n="features.brand">Eventchamp ?</span>
+      </h2>
+      <p class="lead" data-i18n="features.whyText">
+        Nous simplifions la planification, stimulons l'engagement et créons
+        des expériences inoubliables.
+      </p>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="feature-section">
+    <div class="container">
+      <div class="row">
+        <!-- Feature 1 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-calendar-alt"></i>
+            </div>
+            <h3 class="feature-title" data-i18n="features.multipleEvents.title">
+              ÉVÉNEMENTS MULTIPLES
+            </h3>
+            <p data-i18n="features.multipleEvents.desc">
+              Organisez facilement divers événements avec éventoriums :
+              complexes, arabes, expositions et bien plus encore. Élargissez
+              votre poste dès maintenant !
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-tasks"></i>
+            </div>
+            <h3 class="feature-title" data-i18n="features.eventManagement.title">
+              GESTION D'ÉVÉNEMENTS
+            </h3>
+            <p data-i18n="features.eventManagement.desc">
+              Optimisez l'organisation de vos événements grâce à nos outils
+              performants. Contencerez, suivre et optimisez vos événements en
+              toute simplicité.
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-credit-card"></i>
+            </div>
+            <h3 class="feature-title" data-i18n="features.paymentGateways.title">
+              PASSERELLES DE PAIEMENT
+            </h3>
+            <p data-i18n="features.paymentGateways.desc">
+              Transactuez les fournitures et l'usage grâce à plusieurs
+              passereilles. Simplifiez les vertes de billets et les dans pour
+              vos événements.
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <h3 class="feature-title" data-i18n="features.venueManagement.title">
+              GESTION DES LIEUX
+            </h3>
+            <p data-i18n="features.venueManagement.desc">
+              Exposez, comparez et résonnez le lieu idéal. Autrement l'impact
+              des voies événement grâce à nos outils de gestion de lieux.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="divider"></div>
+
+      <!-- CTA Section -->
+      <div class="row">
+        <div class="col-12 text-center">
+          <h3 data-i18n="features.cta">
+            Créez des expériences inoubliables, connectez les gens et
+            améliorez votre <span> parcours événementiel !</span>
+          </h3>
+        </div>
+      </div>
+
+      <!-- Second Row Features -->
+      <div class="row mt-5">
+        <!-- Feature 5 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <h3 class="feature-title" data-i18n="features.speakerManagement.title">
+              GESTION DES INTERVENANTS
+            </h3>
+            <p data-i18n="features.speakerManagement.desc">
+              Attirez les matières intervenants et gênez leurs paintings,
+              leurs géographies et leur contenu. Optimisez votre événement
+              grâce à l'expertise de ces experts.
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-language"></i>
+            </div>
+            <h3 class="feature-title" data-i18n="features.multilingualSupport.title">
+              SUPPORT MULTILINGUE
+            </h3>
+            <p data-i18n="features.multilingualSupport.desc">
+              Connectez-vous à un public mondial grâce à notre génération
+              multilingue. Briques au barbecue linguistique pour un engagement
+              optimal.
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature 7 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-file-alt"></i>
+            </div>
+            <h3 class="feature-title" data-i18n="features.pageBuilder.title">
+              GÉNÉRATEUR DE PAGES
+            </h3>
+            <p data-i18n="features.pageBuilder.desc">
+              Créez des pages événementales approximations grâce à chaque
+              outil complet. Mettre en valeur votre événement, stimulez la
+              participation et impressionnez.
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature 8 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-paint-brush"></i>
+            </div>
+            <h3 class="feature-title" data-i18n="features.themeCustomizer.title">
+              PERSONNALISATEUR DE THÈME
+            </h3>
+            <p data-i18n="features.themeCustomizer.desc">
+              Personnalisez le site web de votre événement avec Nautinburg.
+              Retirez votre marque et verrez que onze empleats et mobiles.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION LIEUX POPULAIRES -->
+  <section class="lieux-section">
+    <div class="container">
+      <h2>
+        <span data-i18n="venues.titlePart1">Lieux</span>
+        <span data-i18n="venues.titlePart2">populaires</span>
+      </h2>
+      <p data-i18n="venues.description">
+        Trouvez l’espace idéal pour accueillir votre événement remarquable et
+        laisser des impressions durables.
+      </p>
+
+      <div class="lieux-scroll-wrapper">
+        <div class="lieux-scroll-container" id="lieuxContainer">
+          <!-- Lieu Cards -->
+          <div class="lieux-card">
+            <img src="image/milan.webp" alt="Milan" />
+            <div class="lieux-content">
+              <div>
+                <span class="lieux-badge" data-i18n="venues.milan.city">MILAN</span>
+                <small><i class="bi bi-check2-square"></i>
+                  <span data-i18n="venues.milan.type">Centre de conférences</span></small>
+              </div>
+              <h5 class="mt-3" data-i18n="venues.milan.name">
+                Centre de conférences de Milan
+              </h5>
+              <p data-i18n="venues.milan.desc">
+                Découvrez un lieu incomparable avec des installations
+                ultramodernes.
+              </p>
+            </div>
+          </div>
+
+          <div class="lieux-card">
+            <img src="image/tokyo.jpg" alt="Tokyo" />
+            <div class="lieux-content">
+              <div>
+                <span class="lieux-badge" data-i18n="venues.tokyo.city">TOKYO</span>
+                <small><i class="bi bi-check2-square"></i>
+                  <span data-i18n="venues.tokyo.type">Centre de conférences</span></small>
+              </div>
+              <h5 class="mt-3" data-i18n="venues.tokyo.name">
+                Centre de réunion de Tokyo
+              </h5>
+              <p data-i18n="venues.tokyo.desc">
+                Idéal pour des événements internationaux avec équipements
+                modernes.
+              </p>
+            </div>
+          </div>
+
+          <div class="lieux-card">
+            <img src="image/londres.jpg" alt="Londres" />
+            <div class="lieux-content">
+              <div>
+                <span class="lieux-badge" data-i18n="venues.london.city">LONDRES</span>
+                <small><i class="bi bi-check2-square"></i>
+                  <span data-i18n="venues.london.type">Centre de conférences</span></small>
+              </div>
+              <h5 class="mt-3" data-i18n="venues.london.name">
+                Arène de Londres
+              </h5>
+              <p data-i18n="venues.london.desc">
+                Un lieu polyvalent et moderne pouvant accueillir 20 000
+                personnes.
+              </p>
+            </div>
+          </div>
+
+          <!-- Duplicates with same content/keys -->
+          <div class="lieux-card">
+            <img src="image/londres.jpg" alt="Londres" />
+            <div class="lieux-content">
+              <div>
+                <span class="lieux-badge" data-i18n="venues.london.city">LONDRES</span>
+                <small><i class="bi bi-check2-square"></i>
+                  <span data-i18n="venues.london.type">Centre de conférences</span></small>
+              </div>
+              <h5 class="mt-3" data-i18n="venues.london.name">
+                Arène de Londres
+              </h5>
+              <p data-i18n="venues.london.desc">
+                Un lieu polyvalent et moderne pouvant accueillir 20 000
+                personnes.
+              </p>
+            </div>
+          </div>
+
+          <div class="lieux-card">
+            <img src="image/londres.jpg" alt="Londres" />
+            <div class="lieux-content">
+              <div>
+                <span class="lieux-badge" data-i18n="venues.london.city">LONDRES</span>
+                <small><i class="bi bi-check2-square"></i>
+                  <span data-i18n="venues.london.type">Centre de conférences</span></small>
+              </div>
+              <h5 class="mt-3" data-i18n="venues.london.name">
+                Arène de Londres
+              </h5>
+              <p data-i18n="venues.london.desc">
+                Un lieu polyvalent et moderne pouvant accueillir 20 000
+                personnes.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-buttons d-flex justify-content-center align-items-center mt-3">
+          <button onclick="scrollLieux(-1)">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <a href="#" class="see-more-btn" data-i18n="venues.seeAll">TOUS LES LIEUX</a>
+          <button onclick="scrollLieux(1)">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= Derniers Articles avec Scroll ======= -->
+  <div class="container my-5">
+    <div class="section-title">
+      <h2>
+        <span data-i18n="articles.titleHighlight">Derniers</span>
+        <span data-i18n="articles.titleSuffix">articles</span>
+      </h2>
+    </div>
+    <div class="section-subtitle">
+      <p data-i18n="articles.subtitle">
+        Obtenez des informations, des conseils et des tendances pour améliorer
+        la planification et l’exécution de vos événements.
+      </p>
+    </div>
+
+    <div class="scroll-wrapper">
+      <div class="scroll-container" id="articleContainer">
+        <!-- Article 1 -->
+        <div class="blog-card">
+          <img src="image/budget.webp" class="blog-image" alt="Article 1" />
+          <div class="blog-content">
+            <div class="blog-tag" data-i18n="articles.posts.budget.tag">
+              NOUVELLES
+            </div>
+            <div class="blog-title" data-i18n="articles.posts.budget.title">
+              Budgets pour les événements d'entreprise
+            </div>
+            <p class="text-muted mt-2" data-i18n="articles.posts.budget.snippet">
+              Créer le budget de votre événement peut s’avérer complexe...
+            </p>
+            <div class="blog-meta d-flex justify-content-between flex-wrap">
+              <div>
+                <i class="bi bi-geo-alt-fill"></i>
+                <span data-i18n="articles.posts.budget.location">Versailles</span>
+              </div>
+              <div>
+                <i class="bi bi-calendar-event"></i>
+                <span data-i18n="articles.posts.budget.date">23 nov 2021</span>
+              </div>
+              <div>
+                <i class="bi bi-clock"></i>
+                <span data-i18n="articles.posts.budget.readTime">4 min</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Article 2 -->
+        <div class="blog-card">
+          <img src="image/famille.jpg" class="blog-image" alt="Article 2" />
+          <div class="blog-content">
+            <div class="blog-tag" data-i18n="articles.posts.family.tag">
+              LISTES
+            </div>
+            <div class="blog-title" data-i18n="articles.posts.family.title">
+              5 idées d’activités familiales amusantes
+            </div>
+            <p class="text-muted mt-2" data-i18n="articles.posts.family.snippet">
+              Envie d’activités amusantes en famille ? Découvrez nos cinq
+              idées...
+            </p>
+            <div class="blog-meta d-flex justify-content-between flex-wrap">
+              <div>
+                <i class="bi bi-geo-alt-fill"></i>
+                <span data-i18n="articles.posts.family.location">Versailles</span>
+              </div>
+              <div>
+                <i class="bi bi-calendar-event"></i>
+                <span data-i18n="articles.posts.family.date">23 nov 2021</span>
+              </div>
+              <div>
+                <i class="bi bi-clock"></i>
+                <span data-i18n="articles.posts.family.readTime">4 min</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Article 3 -->
+        <div class="blog-card">
+          <img src="image/lieu.jpg" class="blog-image" alt="Article 3" />
+          <div class="blog-content">
+            <div class="blog-tag" data-i18n="articles.posts.venue.tag">
+              CONSEILS
+            </div>
+            <div class="blog-title" data-i18n="articles.posts.venue.title">
+              Comment choisir un lieu d’événement parfait
+            </div>
+            <p class="text-muted mt-2" data-i18n="articles.posts.venue.snippet">
+              Le choix du lieu est crucial pour la réussite d’un événement...
+            </p>
+            <div class="blog-meta d-flex justify-content-between flex-wrap">
+              <div>
+                <i class="bi bi-geo-alt-fill"></i>
+                <span data-i18n="articles.posts.venue.location">Lyon</span>
+              </div>
+              <div>
+                <i class="bi bi-calendar-event"></i>
+                <span data-i18n="articles.posts.venue.date">15 nov 2021</span>
+              </div>
+              <div>
+                <i class="bi bi-clock"></i>
+                <span data-i18n="articles.posts.venue.readTime">3 min</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Duplicate (Article 3 again) -->
+        <div class="blog-card">
+          <img src="image/lieu.jpg" class="blog-image" alt="Article 3" />
+          <div class="blog-content">
+            <div class="blog-tag" data-i18n="articles.posts.venue.tag">
+              CONSEILS
+            </div>
+            <div class="blog-title" data-i18n="articles.posts.venue.title">
+              Comment choisir un lieu d’événement parfait
+            </div>
+            <p class="text-muted mt-2" data-i18n="articles.posts.venue.snippet">
+              Le choix du lieu est crucial pour la réussite d’un événement...
+            </p>
+            <div class="blog-meta d-flex justify-content-between flex-wrap">
+              <div>
+                <i class="bi bi-geo-alt-fill"></i>
+                <span data-i18n="articles.posts.venue.location">Lyon</span>
+              </div>
+              <div>
+                <i class="bi bi-calendar-event"></i>
+                <span data-i18n="articles.posts.venue.date">15 nov 2021</span>
+              </div>
+              <div>
+                <i class="bi bi-clock"></i>
+                <span data-i18n="articles.posts.venue.readTime">3 min</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll & CTA -->
+      <div class="scroll-buttons d-flex justify-content-center align-items-center mt-3">
+        <button onclick="scrollArticles(-1)">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <a href="#" class="see-more-btn" data-i18n="articles.seeAll">TOUS LES BLOGS</a>
+        <button onclick="scrollArticles(1)">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FOOTER COMME DEMANDÉ ========== -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <!-- Contact -->
+        <div class="col-md-4">
+          <h5 data-i18n="footer.contact.title">CONTACT</h5>
+
+          <!--Ici pour modifier la position-->
+          <p>
+            <i class="bi bi-geo-alt-fill footer-icon"></i>
+            <a href="https://www.google.com/maps?q=-19.856075,47.027262" target="_blank"
+              style="text-decoration: none; color: inherit" data-i18n="footer.contact.map">
+              Cliquer ici pour voir notre position
+            </a>
+          </p>
+
+          <p>
+            <i class="bi bi-envelope footer-icon"></i> info@eventchamp.com
+          </p>
+          <p><i class="bi bi-telephone footer-icon"></i> +90 312 69 12</p>
+          <p><i class="bi bi-printer footer-icon"></i> +55 215 70 20</p>
+
+          <div class="social-icons mt-3">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+            <a href="#"><i class="bi bi-tiktok"></i></a>
+          </div>
+        </div>
+
+        <!-- Derniers articles résumé -->
+        <div class="col-md-4">
+          <h5 data-i18n="footer.articles.title">DERNIERS ARTICLES</h5>
+
+          <div class="mb-3 d-flex">
+            <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=60&h=60&fit=crop" class="me-3"
+              alt="Top 20 des pays" />
+            <div>
+              <strong data-i18n="footer.articles.topCountries">Top 20 des pays...</strong><br />
+              <small><i class="bi bi-list"></i>
+                <span data-i18n="footer.articles.list">Listes</span> · 4
+                min</small>
+            </div>
+          </div>
+
+          <div class="mb-3 d-flex">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=60&h=60&fit=crop" class="me-3"
+              alt="Idées d’activités" />
+            <div>
+              <strong data-i18n="footer.articles.budget">Budgets pour événements...</strong><br />
+              <small><i class="bi bi-newspaper"></i>
+                <span data-i18n="footer.articles.news">Nouvelles</span> · 4
+                min</small>
+            </div>
+          </div>
+
+          <div class="mb-3 d-flex">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=60&h=60&fit=crop" class="me-3"
+              alt="Idées d’activités" />
+            <div>
+              <strong data-i18n="footer.articles.family">5 idées d’activités...</strong><br />
+              <small><i class="bi bi-list"></i>
+                <span data-i18n="footer.articles.list">Listes</span> · 4
+                min</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Applications -->
+        <div class="col-md-4">
+          <h5 data-i18n="footer.apps.title">NOS APPLICATIONS</h5>
+          <p data-i18n="footer.apps.description">
+            Découvrez les applications innovantes d’Eventchamp !
+          </p>
+          <div class="d-grid gap-2">
+            <a href="#" class="btn btn-outline-light btn-sm"><i class="bi bi-apple"></i>
+              <span data-i18n="footer.apps.apple">Apple Store</span></a>
+            <a href="#" class="btn btn-outline-light btn-sm"><i class="bi bi-google-play"></i>
+              <span data-i18n="footer.apps.google">Google Play</span></a>
+            <a href="#" class="btn btn-outline-light btn-sm"><i class="bi bi-windows"></i>
+              <span data-i18n="footer.apps.windows">Windows</span></a>
+            <a href="#" class="btn btn-outline-light btn-sm"><i class="bi bi-amazon"></i>
+              <span data-i18n="footer.apps.amazon">Amazone</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom mt-5">
+        <p data-i18n="footer.copyright">
+          © 2025 Eventchamp – Tous droits réservés.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="langue/langue.js"></script>
+
+  <!--Srcipt pour la dropdown du boutton-->
+  <script>
+    const langBtn = document.getElementById("langBtn");
+    const langMenu = document.getElementById("langMenu");
+
+    // Affiche/masque le menu
+    langBtn.addEventListener("click", (e) => {
+      e.stopPropagation(); // empêche la fermeture immédiate
+      langMenu.style.display =
+        langMenu.style.display === "block" ? "none" : "block";
+    });
+
+    // Ferme le menu si on clique ailleurs
+    document.addEventListener("click", (e) => {
+      if (!langMenu.contains(e.target) && e.target !== langBtn) {
+        langMenu.style.display = "none";
+      }
+    });
+  </script>
+
+  <!-- Script de changement de fond -->
+  <script>
+    const backgrounds = ["image/bg1.jpg", "image/bg2.jpg", "image/bg3.jpg"];
+
+    const heroSection = document.querySelector(".hero-section-tena");
+    const bgBtns = document.querySelectorAll(".bg-btn");
+
+    function changeBg(index) {
+      heroSection.style.backgroundImage = `url('${backgrounds[index]}')`;
+      bgBtns.forEach((btn, i) => btn.classList.toggle("active", i === index));
+    }
+    window.addEventListener("scroll", function () {
+      const navbar = document.querySelector(".navbar");
+      const heroHeight =
+        document.querySelector(".hero-section-tena").offsetHeight;
+
+      if (window.scrollY > heroHeight - 70) {
+        // 70 = hauteur approximative de la navbar
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+    });
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JavaScript pour défilement horizontal -->
+  <script>
+    const scrollContainer = document.getElementById("eventScroll");
+
+    const leftBtn = document.getElementById("leftBtn");
+    const rightBtn = document.getElementById("rightBtn");
+
+    function updateScrollButtons() {
+      leftBtn.disabled = scrollContainer.scrollLeft === 0;
+      rightBtn.disabled =
+        scrollContainer.scrollLeft + scrollContainer.clientWidth >=
+        scrollContainer.scrollWidth - 5;
+    }
+
+    function scrollLeft() {
+      scrollContainer.scrollBy({ left: -370, behavior: "smooth" });
+    }
+
+    function scrollRight() {
+      scrollContainer.scrollBy({ left: 370, behavior: "smooth" });
+    }
+
+    scrollContainer.addEventListener("scroll", updateScrollButtons);
+    window.addEventListener("load", updateScrollButtons);
+  </script>
+
+  <script>
+    const articleContainer = document.getElementById("articleContainer");
+    let scrollArticleAmount = 0;
+    function scrollArticles(direction) {
+      const cardWidth = 370;
+      scrollArticleAmount += direction * cardWidth;
+      articleContainer.scrollTo({
+        left: scrollArticleAmount,
+        behavior: "smooth",
+      });
+    }
+  </script>
+
+  <script>
+    const lieuxContainer = document.getElementById("lieuxContainer");
+    let scrollLieuxAmount = 0;
+
+    function scrollLieux(direction) {
+      const cardWidth = 320; // largeur d'une carte + marge
+      scrollLieuxAmount += direction * cardWidth;
+      lieuxContainer.scrollTo({
+        left: scrollLieuxAmount,
+        behavior: "smooth",
+      });
+    }
+  </script>
+
+  <!-- Bootstrap JS + Popper.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-zDnh1G7WLAvkZY4PlwWa3v6EaESmKBiYq3FkZGO3eDU99aR4PuDXnGgXtqCrXlUn"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
+    integrity="sha384-8Hp8GgUCLyWl4TWxxZMeYlA5ytdTgKMi+/NQy69K1RkShxBmvXWzUqPvHnB+92pZ"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>
